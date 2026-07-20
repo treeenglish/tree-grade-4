@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tree English - Grade K Test</title>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<style>
+  :root{
+    --orange:#ff8a3d;
+    --orange-dark:#e8672b;
+    --green:#3cb878;
+    --bg:#fff8f0;
+    --card:#ffffff;
+    --text:#3a2e2e;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    font-family:"Segoe UI", Verdana, Tahoma, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    padding-bottom:60px;
+  }
+  header{
+    background:linear-gradient(135deg,#ffb066,#ff8a3d);
+    color:#fff;
+    text-align:center;
+    padding:28px 16px 22px;
+    box-shadow:0 4px 10px rgba(0,0,0,.08);
+  }
+  header h1{margin:0 0 6px;font-size:1.9rem;}
+  header p{margin:0;font-size:1.05rem;opacity:.95;}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 14px;}
+  .card{
+    background:var(--card);
+    border-radius:16px;
+    padding:20px;
+    margin-bottom:20px;
+    box-shadow:0 3px 10px rgba(0,0,0,.06);
+    border:1px solid #ffe3c7;
+  }
+  .card h2{
+    margin-top:0;
+    color:var(--orange-dark);
+    font-size:1.3rem;
+    border-bottom:2px dashed #ffd8ad;
+    padding-bottom:8px;
+  }
+  label{font-weight:600;display:block;margin:10px 0 4px;}
+  input[type=text], input[type=tel], select{
+    width:100%;
+    padding:10px 12px;
+    border:2px solid #ffd8ad;
+    border-radius:10px;
+    font-size:1rem;
+    background:#fffaf4;
+  }
+  input:focus, select:focus{outline:none;border-color:var(--orange);}
+  .info-grid{display:grid;grid-template-columns:1fr;gap:6px;}
+  @media(min-width:560px){.info-grid{grid-template-columns:1fr 1fr;}}
+  .audio-box{
+    background:#fff2e2;
+    border-radius:12px;
+    padding:14px;
+    text-align:center;
+    margin-top:8px;
+  }
+  audio{width:100%;margin-top:8px;}
+  .hint{font-size:.85rem;color:#8a6a4a;margin-top:6px;}
+  .qimg{width:100%;border-radius:10px;border:1px solid #f0dcc0;margin-bottom:10px;display:block;}
+  .part1-item{
+    display:flex;align-items:center;gap:10px;margin:10px 0;
+    background:#fff6ea;padding:10px 12px;border-radius:10px;
+  }
+  .part1-item .num{
+    background:var(--orange);color:#fff;font-weight:700;
+    min-width:28px;height:28px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  }
+  .part1-item select{flex:1;}
+  .q-block{margin-bottom:26px;}
+  .q-title{font-weight:700;margin-bottom:8px;color:var(--orange-dark);}
+  .options{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+  .opt-btn{
+    border:2px solid #ffd8ad;background:#fff;
+    padding:10px 22px;border-radius:10px;font-size:1.05rem;font-weight:700;
+    cursor:pointer;transition:.15s;
+  }
+  .opt-btn.selected{background:var(--orange);border-color:var(--orange-dark);color:#fff;}
+  .color-item{
+    background:#fff6ea;border-radius:10px;padding:12px;margin-bottom:14px;
+  }
+  .color-item p{margin:0 0 8px;font-weight:600;}
+  .swatches{display:flex;gap:10px;flex-wrap:wrap;}
+  .swatch{
+    width:44px;height:44px;border-radius:10px;border:3px solid transparent;
+    cursor:pointer;
+  }
+  .swatch.selected{border-color:#333;transform:scale(1.1);}
+  .submit-btn{
+    width:100%;padding:16px;font-size:1.2rem;font-weight:800;color:#fff;
+    background:linear-gradient(135deg,var(--green),#2e9c66);
+    border:none;border-radius:14px;cursor:pointer;
+    box-shadow:0 4px 10px rgba(0,0,0,.15);
+  }
+  .submit-btn:disabled{opacity:.6;cursor:not-allowed;}
+  #resultBox{display:none;text-align:center;}
+  #resultBox h2{color:var(--green);}
+  .score-big{font-size:2.6rem;font-weight:800;color:var(--orange-dark);}
+  .status-msg{margin-top:10px;font-size:.95rem;color:#666;}
+  .required{color:#e04b4b;}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🌳 TREE ENGLISH</h1>
+  <p>Grade K Test — Listening</p>
+</header>
+
+<div class="wrap">
+
+  <div class="card">
+    <h2>Thông tin học sinh</h2>
+    <div class="info-grid">
+      <div>
+        <label>Họ tên học sinh <span class="required">*</span></label>
+        <input type="text" id="studentName" placeholder="Nguyễn Văn A">
+      </div>
+      <div>
+        <label>Ngày làm bài</label>
+        <input type="text" id="testDate" placeholder="dd/mm/yyyy">
+      </div>
+    </div>
+    <label>SĐT phụ huynh</label>
+    <input type="tel" id="parentPhone" placeholder="09xxxxxxxx">
+
+    <div class="audio-box">
+      <strong>🎧 Nghe file ghi âm và làm lần lượt các phần bên dưới</strong>
+      <audio controls preload="none">
+        <source src="audio/recording.mp3" type="audio/mpeg">
+        Trình duyệt của bạn không hỗ trợ audio.
+      </audio>
+      <div class="hint">Có thể tua lại nhiều lần nếu cần.</div>
+    </div>
+  </div>
+
+  <!-- PART 1 -->
+  <div class="card">
+    <h2>Part 1 — Listen and write the correct person (5 câu)</h2>
+    <img class="qimg" src="images/part1.png" alt="Part 1">
+    <div class="hint">Chọn đúng tên cho từng vị trí được tô xám trong tranh (theo thứ tự từ trái sang phải).</div>
+
+    <div class="part1-item">
+      <div class="num">1</div>
+      <div style="flex:1">
+        <div class="hint" style="margin:0 0 4px">Bạn cầm ô, ngoài cùng bên trái</div>
+        <select id="p1_1"><option value="">-- chọn tên --</option></select>
+      </div>
+    </div>
+    <div class="part1-item">
+      <div class="num">2</div>
+      <div style="flex:1">
+        <div class="hint" style="margin:0 0 4px">Bạn ngồi ăn ở bàn (tóc nâu, bên trái bàn)</div>
+        <select id="p1_2"><option value="">-- chọn tên --</option></select>
+      </div>
+    </div>
+    <div class="part1-item">
+      <div class="num">3</div>
+      <div style="flex:1">
+        <div class="hint" style="margin:0 0 4px">Bạn ngồi đọc sách ở bàn (bên phải bạn số 2)</div>
+        <select id="p1_3"><option value="">-- chọn tên --</option></select>
+      </div>
+    </div>
+    <div class="part1-item">
+      <div class="num">4</div>
+      <div style="flex:1">
+        <div class="hint" style="margin:0 0 4px">Bạn ngồi gần chân bàn ăn (phía dưới)</div>
+        <select id="p1_4"><option value="">-- chọn tên --</option></select>
+      </div>
+    </div>
+    <div class="part1-item">
+      <div class="num">5</div>
+      <div style="flex:1">
+        <div class="hint" style="margin:0 0 4px">Bạn cầm kem, ngoài cùng bên phải cạnh quầy Burger</div>
+        <select id="p1_5"><option value="">-- chọn tên --</option></select>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 2 -->
+  <div class="card">
+    <h2>Part 2 — Listen and tick the box (5 câu)</h2>
+
+    <div class="q-block">
+      <div class="q-title">1. What does Jill give her teacher?</div>
+      <img class="qimg" src="images/part2_q1.png" alt="Q1">
+      <div class="options" data-q="p2_1">
+        <button class="opt-btn" data-v="A">A</button>
+        <button class="opt-btn" data-v="B">B</button>
+        <button class="opt-btn" data-v="C">C</button>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-title">2. What will Jill learn?</div>
+      <img class="qimg" src="images/part2_q2.png" alt="Q2">
+      <div class="options" data-q="p2_2">
+        <button class="opt-btn" data-v="A">A</button>
+        <button class="opt-btn" data-v="B">B</button>
+        <button class="opt-btn" data-v="C">C</button>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-title">3. Where is Pat's friend?</div>
+      <img class="qimg" src="images/part2_q3.png" alt="Q3">
+      <div class="options" data-q="p2_3">
+        <button class="opt-btn" data-v="A">A</button>
+        <button class="opt-btn" data-v="B">B</button>
+        <button class="opt-btn" data-v="C">C</button>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-title">4. Who's Kim's grandpa?</div>
+      <img class="qimg" src="images/part2_q4.png" alt="Q4">
+      <div class="options" data-q="p2_4">
+        <button class="opt-btn" data-v="A">A</button>
+        <button class="opt-btn" data-v="B">B</button>
+        <button class="opt-btn" data-v="C">C</button>
+      </div>
+    </div>
+
+    <div class="q-block">
+      <div class="q-title">5. When does Alice clean her room?</div>
+      <img class="qimg" src="images/part2_q5.png" alt="Q5">
+      <div class="options" data-q="p2_5">
+        <button class="opt-btn" data-v="A">A</button>
+        <button class="opt-btn" data-v="B">B</button>
+        <button class="opt-btn" data-v="C">C</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PART 3 -->
+  <div class="card">
+    <h2>Part 3 — Listen and colour (5 câu)</h2>
+    <img class="qimg" src="images/part3.png" alt="Part 3">
+    <div class="hint">Chọn đúng màu được nhắc đến trong bài nghe cho từng nhân vật/đồ vật.</div>
+
+    <div class="color-item">
+      <p>1. Robot đeo kính, đứng cạnh cửa sổ (giữa phòng) tô màu gì?</p>
+      <div class="swatches" data-q="p3_1">
+        <div class="swatch" data-v="blue" style="background:#2233dd"></div>
+        <div class="swatch" data-v="orange" style="background:#ff8a1e"></div>
+        <div class="swatch" data-v="yellow" style="background:#ffe11e"></div>
+        <div class="swatch" data-v="magenta" style="background:#ec1eb0"></div>
+        <div class="swatch" data-v="green" style="background:#2ecc40"></div>
+      </div>
+    </div>
+
+    <div class="color-item">
+      <p>2. Robot đứng cạnh giá sách, bên cạnh bạn nữ đang đọc sách tô màu gì?</p>
+      <div class="swatches" data-q="p3_2">
+        <div class="swatch" data-v="blue" style="background:#2233dd"></div>
+        <div class="swatch" data-v="orange" style="background:#ff8a1e"></div>
+        <div class="swatch" data-v="yellow" style="background:#ffe11e"></div>
+        <div class="swatch" data-v="magenta" style="background:#ec1eb0"></div>
+        <div class="swatch" data-v="green" style="background:#2ecc40"></div>
+      </div>
+    </div>
+
+    <div class="color-item">
+      <p>3. Robot nhỏ ló ra từ ngăn kéo tủ tô màu gì?</p>
+      <div class="swatches" data-q="p3_3">
+        <div class="swatch" data-v="blue" style="background:#2233dd"></div>
+        <div class="swatch" data-v="orange" style="background:#ff8a1e"></div>
+        <div class="swatch" data-v="yellow" style="background:#ffe11e"></div>
+        <div class="swatch" data-v="magenta" style="background:#ec1eb0"></div>
+        <div class="swatch" data-v="green" style="background:#2ecc40"></div>
+      </div>
+    </div>
+
+    <div class="color-item">
+      <p>4. Robot ngồi ở bàn học, giữa hai bạn nhỏ tô màu gì?</p>
+      <div class="swatches" data-q="p3_4">
+        <div class="swatch" data-v="blue" style="background:#2233dd"></div>
+        <div class="swatch" data-v="orange" style="background:#ff8a1e"></div>
+        <div class="swatch" data-v="yellow" style="background:#ffe11e"></div>
+        <div class="swatch" data-v="magenta" style="background:#ec1eb0"></div>
+        <div class="swatch" data-v="green" style="background:#2ecc40"></div>
+      </div>
+    </div>
+
+    <div class="color-item">
+      <p>5. Sinh vật nhỏ ở dưới ghế tô màu gì?</p>
+      <div class="swatches" data-q="p3_5">
+        <div class="swatch" data-v="blue" style="background:#2233dd"></div>
+        <div class="swatch" data-v="orange" style="background:#ff8a1e"></div>
+        <div class="swatch" data-v="yellow" style="background:#ffe11e"></div>
+        <div class="swatch" data-v="magenta" style="background:#ec1eb0"></div>
+        <div class="swatch" data-v="green" style="background:#2ecc40"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <button class="submit-btn" id="submitBtn">✅ Nộp bài</button>
+    <div class="status-msg" id="statusMsg"></div>
+  </div>
+
+  <div class="card" id="resultBox">
+    <h2>🎉 Đã nộp bài!</h2>
+    <p>Điểm của bạn:</p>
+    <div class="score-big" id="scoreDisplay"></div>
+    <p class="hint">Kết quả chi tiết đã được gửi tới giáo viên.</p>
+  </div>
+
+</div>
+
+<script>
+/* ============================================================
+   CONFIG — điền thông tin EmailJS của bạn vào đây
+   Xem hướng dẫn lấy 3 giá trị này trong file README.md
+   ============================================================ */
+const EMAILJS_PUBLIC_KEY  = "YOUR_PUBLIC_KEY";
+const EMAILJS_SERVICE_ID  = "YOUR_SERVICE_ID";
+const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
+/* ============================================================ */
+
+if (window.emailjs && EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY") {
+  emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
+}
+
+// ----- Part 1 dropdown options -----
+const names = ["Kim","Ann","Sam","Lucy","Tom"];
+["p1_1","p1_2","p1_3","p1_4","p1_5"].forEach(id=>{
+  const sel = document.getElementById(id);
+  names.forEach(n=>{
+    const o = document.createElement("option");
+    o.value = n; o.textContent = n;
+    sel.appendChild(o);
+  });
+});
+
+// ----- Part 2 answer buttons -----
+document.querySelectorAll(".options").forEach(group=>{
+  group.querySelectorAll(".opt-btn").forEach(btn=>{
+    btn.addEventListener("click", ()=>{
+      group.querySelectorAll(".opt-btn").forEach(b=>b.classList.remove("selected"));
+      btn.classList.add("selected");
+      group.dataset.value = btn.dataset.v;
+    });
+  });
+});
+
+// ----- Part 3 color swatches -----
+document.querySelectorAll(".swatches").forEach(group=>{
+  group.querySelectorAll(".swatch").forEach(sw=>{
+    sw.addEventListener("click", ()=>{
+      group.querySelectorAll(".swatch").forEach(s=>s.classList.remove("selected"));
+      sw.classList.add("selected");
+      group.dataset.value = sw.dataset.v;
+    });
+  });
+});
+
+// ----- Answer keys -----
+const KEY_P1 = { p1_1:"Lucy", p1_2:"Ann", p1_3:"Tom", p1_4:"Sam", p1_5:"Kim" };
+const KEY_P2 = { p2_1:"A", p2_2:"C", p2_3:"B", p2_4:"A", p2_5:"C" };
+const KEY_P3 = { p3_1:"blue", p3_2:"orange", p3_3:"magenta", p3_4:"yellow", p3_5:"green" };
+
+function getP2Value(id){
+  const el = document.querySelector(`.options[data-q="${id}"]`);
+  return el ? (el.dataset.value || "") : "";
+}
+function getP3Value(id){
+  const el = document.querySelector(`.swatches[data-q="${id}"]`);
+  return el ? (el.dataset.value || "") : "";
+}
+
+document.getElementById("submitBtn").addEventListener("click", ()=>{
+  const nameVal = document.getElementById("studentName").value.trim();
+  const statusMsg = document.getElementById("statusMsg");
+
+  if(!nameVal){
+    statusMsg.textContent = "⚠️ Vui lòng nhập họ tên học sinh trước khi nộp bài.";
+    statusMsg.style.color = "#e04b4b";
+    document.getElementById("studentName").focus();
+    return;
+  }
+
+  const dateVal = document.getElementById("testDate").value.trim();
+  const phoneVal = document.getElementById("parentPhone").value.trim();
+
+  let score = 0;
+  let maxScore = 15;
+  let details = [];
+
+  // Part 1
+  let p1Correct = 0;
+  Object.keys(KEY_P1).forEach(id=>{
+    const val = document.getElementById(id).value;
+    const correct = val === KEY_P1[id];
+    if(correct){ p1Correct++; score++; }
+    details.push(`Part1 - Câu ${id.split("_")[1]}: học sinh chọn "${val||"(chưa trả lời)"}" | đáp án đúng "${KEY_P1[id]}" | ${correct? "Đúng":"Sai"}`);
+  });
+
+  // Part 2
+  let p2Correct = 0;
+  Object.keys(KEY_P2).forEach(id=>{
+    const val = getP2Value(id);
+    const correct = val === KEY_P2[id];
+    if(correct){ p2Correct++; score++; }
+    details.push(`Part2 - Câu ${id.split("_")[1]}: học sinh chọn "${val||"(chưa trả lời)"}" | đáp án đúng "${KEY_P2[id]}" | ${correct? "Đúng":"Sai"}`);
+  });
+
+  // Part 3
+  let p3Correct = 0;
+  Object.keys(KEY_P3).forEach(id=>{
+    const val = getP3Value(id);
+    const correct = val === KEY_P3[id];
+    if(correct){ p3Correct++; score++; }
+    details.push(`Part3 - Câu ${id.split("_")[1]}: học sinh chọn "${val||"(chưa trả lời)"}" | đáp án đúng "${KEY_P3[id]}" | ${correct? "Đúng":"Sai"}`);
+  });
+
+  const summary =
+`Học sinh: ${nameVal}
+Ngày làm bài: ${dateVal || "(không nhập)"}
+SĐT phụ huynh: ${phoneVal || "(không nhập)"}
+
+ĐIỂM: ${score}/${maxScore}
+- Part 1 (Listen and write the correct person): ${p1Correct}/5
+- Part 2 (Listen and tick the box): ${p2Correct}/5
+- Part 3 (Listen and colour): ${p3Correct}/5
+
+Chi tiết từng câu:
+${details.join("\\n")}`;
+
+  document.getElementById("scoreDisplay").textContent = `${score} / ${maxScore}`;
+  document.getElementById("resultBox").style.display = "block";
+  document.getElementById("resultBox").scrollIntoView({behavior:"smooth"});
+
+  const submitBtn = document.getElementById("submitBtn");
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Đã nộp bài ✔";
+
+  if (window.emailjs && EMAILJS_PUBLIC_KEY !== "YOUR_PUBLIC_KEY") {
+    statusMsg.textContent = "Đang gửi báo cáo qua email...";
+    statusMsg.style.color = "#666";
+
+    emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      student_name: nameVal,
+      test_date: dateVal,
+      parent_phone: phoneVal,
+      score: `${score}/${maxScore}`,
+      summary: summary
+    }).then(()=>{
+      statusMsg.textContent = "✅ Đã gửi báo cáo kết quả thành công!";
+      statusMsg.style.color = "#2e9c66";
+    }).catch((err)=>{
+      statusMsg.textContent = "⚠️ Gửi email thất bại. Vui lòng chụp màn hình điểm và gửi cho giáo viên.";
+      statusMsg.style.color = "#e04b4b";
+      console.error(err);
+    });
+  } else {
+    statusMsg.textContent = "⚠️ Chưa cấu hình EmailJS nên báo cáo chưa được gửi tự động (xem README.md).";
+    statusMsg.style.color = "#e08a2b";
+  }
+});
+</script>
+
+</body>
+</html>
